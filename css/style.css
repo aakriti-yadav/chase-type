@@ -5,14 +5,84 @@
 }
 
 #scene {
-  height: 100vh;
-  overflow: hidden;
-  background: linear-gradient(#8ec5ff, #ffd6e8);
-  text-align: center;
-  font-family: system-ui, sans-serif;
-  color: #3b2a5a;
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(#8ec5ff, #ffd6e8 70%, #ffe9c7);
+    text-align: center;
+    font-family: system-ui, sans-serif;
+    color: #3b2a5a;
 }
 
 h1 {
-  padding-top: 24px;
+    position: relative;
+    padding-top: 24px;
+}
+
+.sun {
+    position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #fff3b0;
+  box-shadow: 0 0 60px 20px #fff3b0aa;
+}
+
+.cloud {
+    position: absolute;
+    left: 100%;
+    width: 120px;
+    height: 36px;
+    border-radius: 40px;
+    background: white;
+    animation: drift 30s linear infinite;
+}
+
+.cloud::before {
+    content: "";
+    position: absolute;
+    left: 28px;
+    bottom: 12px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: white;
+}
+
+.cloud.one { top: 22%; }
+.cloud.two { top: 36%; animation-duration: 45s; animation-delay: -20s; }
+
+@keyframes drift {
+    to { left: -150px; }
+}
+
+.hills {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    bottom: 100px;
+    background-repeat: repeat-x;
+    background-size: var(--tile) 100%;
+    animation: scroll linear infinite;
+}
+
+.hills.back {
+    --tile: 260px;
+    height: 170px;
+    background-image: radial-gradient(circle at 50% 100%, #b9a3ee 130px, transparent 131px);
+    animation-duration: 14s;
+}
+
+.hills.front {
+    --tile: 340px;
+    height: 120px;
+    background-image: radial-gradient(circle at 50% 130%, #8fd3b0 150px, transparent 151px);
+    animation-duration: 7s;
+}
+
+@keyframes scroll {
+    to { background-position-x: calc(-1 * var(--tile)); }
 }
