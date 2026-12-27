@@ -1,0 +1,18 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#scene {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(#8ec5ff, #ffd6e8);
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  color: #3b2a5a;
+}
+
+h1 {
+  padding-top: 24px;
+}
