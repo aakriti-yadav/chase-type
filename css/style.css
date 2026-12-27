@@ -102,3 +102,34 @@ h1 {
     background-repeat: repeat-x;
     animation: scroll 0.5s linear infinite;
 }
+
+.dino {
+    position: absolute;
+    left: 58%;
+    bottom: 80px;
+    width: clamp(100px, 24vw, 170px);
+    overflow: visible;
+}
+
+.shadow { fill: #3b2a5a; opacity: 0.2; }
+.spikes { fill: #dea9dc; }
+.skin, .part { fill: #ecd5f0; }
+.part { stroke: #dea9dc; stroke-width: 1.5; }
+.eye { fill: #494444; }
+.shine { fill: #d9d9d9; }
+
+.hop { animation: hop 0.4s ease-in-out infinite alternate; }
+.foot { animation: step 0.2s ease-in-out infinite alternate; }
+.front-foot { animation-delay: -0.2s; }
+.shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: shrink 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes hop { to { transform: translateY(-14px); } }
+@keyframes step {
+    from { transform: translateX(-10px); }
+    to { transform: translate(10px, -9px); }
+}
+@keyframes shrink { to { transform: scale(0.75); } }
