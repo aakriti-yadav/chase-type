@@ -133,3 +133,30 @@ h1 {
     to { transform: translate(10px, -9px); }
 }
 @keyframes shrink { to { transform: scale(0.75); } }
+
+.monster {
+    position: absolute;
+    left: 3%;
+    bottom: 74px;
+    width: clamp(190px, min(48vw, 55vh), 400px);
+    overflow: visible;
+}
+
+.white { fill: white; }
+.eyeball { fill: #ffe066; }
+.pupil { fill: #2b1a24; }
+.mouth { fill: #5a1a2b; }
+.horn { fill: #ffe0a3; }
+.yeti-body { fill: #ef6461; }
+.yeti-face, .hand { fill: #c93f4b; }
+.yeti-arm { fill: none; stroke: #dd5558; stroke-width: 32; stroke-linecap: round; }
+.yeti-arm.far { stroke: #c93f4b; }
+.claw { fill: #fff4d6; stroke: #5a1a2b; stroke-width: 2; stroke-linejoin: round; }
+
+.stomp { animation: stomp 0.6s ease-in-out infinite alternate; }
+.mfoot { animation: step 0.3s ease-in-out infinite alternate; }
+.mfoot.second { animation-delay: -0.3s; }
+.reach { animation: reach 0.5s ease-in-out infinite alternate; }
+
+@keyframes stomp { to { transform: translateY(-16px); } }
+@keyframes reach { to { transform: translate(10px, -10px); } }
