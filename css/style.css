@@ -160,3 +160,57 @@ h1 {
 
 @keyframes stomp { to { transform: translateY(-16px); } }
 @keyframes reach { to { transform: translate(10px, -10px); } }
+
+#word { position: relative; margin-top: 24px; font-size: 40px; font-weight: bold; letter-spacing: 3px; }
+#word span { color: #e0488b; }
+#hint { position: relative; }
+#input { position: absolute; top: 0; left: 0; opacity: 0; }
+.monster { transition: left 0.3s linear; }
+.shake { animation: shake 0.2s; }
+@keyframes shake { 33% { transform: translateX(-8px); } 66% { transform: translateX(8px); } }
+
+#scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: box-shadow 0.4s;
+}
+#scene.danger::after { box-shadow: inset 0 0 90px 10px #ff5c9a; }
+
+.caught .monster { z-index: 2; transition: left 0.7s cubic-bezier(0.3, 1.6, 0.6, 1); }
+.caught .hills, .caught .ground, .caught .dino * { animation-play-state: paused; }
+
+.heart {
+    position: absolute;
+    z-index: 3;
+    bottom: 180px;
+    font-size: 32px;
+    color: #ff4f8b;
+    animation: float 1.8s ease-out forwards;
+}
+@keyframes float { to { transform: translateY(-220px) scale(1.6); opacity: 0; } }
+
+#card {
+    position: absolute;
+    z-index: 4;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(320px, 90%);
+    padding: 24px;
+    border-radius: 28px;
+    background: white;
+    box-shadow: 0 12px 30px #3b2a5a44;
+}
+#card p { margin-top: 8px; }
+#again {
+    margin-top: 16px;
+    padding: 12px 28px;
+    border: 0;
+    border-radius: 30px;
+    background: #e0488b;
+    color: white;
+    font: bold 18px system-ui, sans-serif;
+    cursor: pointer;
+}
