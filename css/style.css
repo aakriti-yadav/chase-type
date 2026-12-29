@@ -214,3 +214,19 @@ h1 {
     font: bold 18px system-ui, sans-serif;
     cursor: pointer;
 }
+
+@font-face {
+    font-family: "Fredoka";
+    src: url("../fonts/fredoka.ttf");
+    font-weight: 300 700;
+}
+#scene, #again { font-family: "Fredoka", system-ui, sans-serif; }
+h1 { font-size: 48px; color: white; text-shadow: 0 4px 0 #e0488b; }
+#word { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px; }
+#word b { padding: 4px 22px; border-radius: 40px; background: white; box-shadow: 0 6px 0 #3b2a5a33; }
+#word small { font-size: 24px; font-weight: 500; opacity: 0.5; }
+h1, #word, #hint {
+    position: relative;
+    z-index: 1;
+}
+
