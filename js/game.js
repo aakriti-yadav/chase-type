@@ -1,23 +1,39 @@
-const words = ["cat", "sun", "jump", "cloud", "happy", "run", "tiny", "star",
-  "apple", "river", "green", "dream", "little", "friend", "forest", "cookie"];
+const levels = {
+  easy:   { drain: 0.006, gain: 0.03,  onScreen: 4 },
+  medium: { drain: 0.007, gain: 0.025, onScreen: 2 },
+  hard:   { drain: 0.007, gain: 0.022, onScreen: 1 }
+};
 
 const $ = (s) => document.querySelector(s);
 const scene = $("#scene"), monster = $(".monster"), wordBox = $("#word");
-const input = $("#input"), card = $("#card");
+const input = $("#input"), card = $("#card"), stats = $("#stats");
 
-let queue, typed, seen, gap, started, caught, startTime;
+let level = "easy";
+let queue, typed, seen, gap, started, caught, startTime, right, wrong;
 
-const randomWord = () => words[Math.floor(Math.random() * words.length)];
+const bags = { easy: [], medium: [], hard: [] };
 
-function reset() {
-  queue = [randomWord(), randomWord(), randomWord(), randomWord()];
-  typed = seen = 0;
-  gap = 0.5;
-  started = caught = false;
-  input.value = "";
-  card.hidden = true;
-  scene.classList.remove("caught", "danger");
-  showWords();
+function randomItem() {
+  if (!bags[level].length) {
+    bags[level] = [...texts[level]].sort(() => Math.random() - 0.5);
+  }
+  return bags[level].pop();
+}
+
+const seconds = () => (started ? (Date.now() - startTime) / 1000 : 0);
+const wpm = () => Math.round(right / 5 / (Math.max(seconds(), 1) / 60));
+
+function getBest() {
+  try { return Number(localStorage.getItem("best-" + level)) || 0; }
+  catch { return 0; }
+}
+
+function saveBest(value) {
+  try { localStorage.setItem("best-" + level, value); } catch {}
+}
+
+function showStats() {
+  stats.textContent = `Time ${Math.floor(seconds())}s · WPM ${started ? wpm() : 0} · Best ${getBest()}s`;
 }
 
 function showWords() {
@@ -27,24 +43,41 @@ function showWords() {
     next.map((w) => `<small>${w}</small>`).join("");
 }
 
+function reset() {
+  queue = Array.from({ length: levels[level].onScreen }, randomItem);
+  typed = seen = right = wrong = 0;
+  gap = 0.5;
+  started = caught = false;
+  input.value = "";
+  card.hidden = true;
+  scene.classList.remove("caught", "danger");
+  wordBox.classList.toggle("hard", level !== "easy");
+  document.querySelectorAll("#levels button").forEach((b) =>
+    b.classList.toggle("active", b.dataset.level === level));
+  showWords();
+  showStats();
+}
+
 function press(letter) {
-  if (caught || letter === " ") return;
+  if (caught || (letter === " " && level === "easy")) return;
   if (!started) {
     started = true;
     startTime = Date.now();
   }
   if (letter === queue[0][typed]) {
     typed++;
-    gap = Math.min(1, gap + 0.025);
+    right++;
+    gap = Math.min(1, gap + levels[level].gain);
     if (typed === queue[0].length) {
       queue.shift();
-      queue.push(randomWord());
+      queue.push(randomItem());
       typed = 0;
     }
     showWords();
   } else {
+    wrong++;
     wordBox.classList.remove("shake");
-    void wordBox.offsetWidth;
+    void wordBox.offsetWidth; // restarts the animation
     wordBox.classList.add("shake");
   }
 }
@@ -73,25 +106,33 @@ function getCaught() {
   scene.classList.remove("danger");
   scene.classList.add("caught");
   hearts();
-  $("#result").textContent = "You lasted " + Math.round((Date.now() - startTime) / 1000) + " seconds";
+  const time = Math.round(seconds());
+  const accuracy = Math.round((right / (right + wrong)) * 100);
+  const record = time > getBest();
+  if (record) saveBest(time);
+  $("#result").textContent =
+    `You lasted ${time} seconds\n${wpm()} WPM · ${accuracy}% accuracy` +
+    (record ? "\nNew best! ⭐" : "");
   setTimeout(() => (card.hidden = false), 900);
 }
 
 input.addEventListener("input", () => {
-  const added = input.value.toLowerCase().slice(seen);
+  const added = input.value.replace(/’/g, "'").slice(seen);
   seen = input.value.length;
   for (const letter of added) press(letter);
 });
 
 $("#again").addEventListener("click", () => { reset(); input.focus(); });
+document.querySelectorAll("#levels button").forEach((b) =>
+  b.addEventListener("click", () => { level = b.dataset.level; reset(); input.focus(); }));
 document.addEventListener("click", () => input.focus());
 document.addEventListener("keydown", () => input.focus());
 
 setInterval(() => {
   if (started && !caught) {
-    const secs = (Date.now() - startTime) / 1000;
-    gap = Math.max(0, gap - 0.006 - secs * 0.00008);
+    gap = Math.max(0, gap - levels[level].drain - seconds() * 0.00005);
     scene.classList.toggle("danger", gap < 0.2);
+    showStats();
     if (gap === 0) getCaught();
   }
   moveMonster();

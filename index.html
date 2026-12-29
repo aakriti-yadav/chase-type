@@ -9,6 +9,14 @@
 <body>
     <main id="scene">
         <h1>Chase Type</h1>
+
+        <div id="levels">
+            <button data-level="easy">Easy</button>
+            <button data-level="medium">Medium</button>
+            <button data-level="hard">Hard</button>
+        </div>
+        
+        <p id="stats"></p>
         <p id="word"></p>
         <p id="hint">start typing</p>
         <input id="input" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
@@ -101,6 +109,7 @@
             </g>
         </svg>
     </main>
+    <script src="js/words.js"></script>
     <script src="js/game.js"></script>
 </body>
 </html>

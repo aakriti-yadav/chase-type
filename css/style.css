@@ -230,3 +230,21 @@ h1, #word, #hint {
     z-index: 1;
 }
 
+h1, #levels, #stats, #word, #hint { position: relative; z-index: 1; }
+#levels, #stats { margin-top: 12px; }
+#levels button {
+  margin: 0 5px;
+  padding: 8px 20px;
+  border: 3px solid white;
+  border-radius: 30px;
+  background: #ffffff88;
+  color: #3b2a5a;
+  font: 600 16px "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
+}
+#levels button.active { background: #e0488b; color: white; }
+#word.hard { font-size: 26px; letter-spacing: 0; }
+#word.hard b { max-width: 90%; line-height: 1.5; border-radius: 24px; }
+#word.hard small { width: 90%; font-size: 18px; }
+#result { white-space: pre-line; }
+
