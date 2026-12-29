@@ -139,3 +139,23 @@ setInterval(() => {
 }, 100);
 
 reset();
+
+// keep the scene above the phone keyboard
+function fitScreen() {
+  const height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  scene.style.height = height + "px";
+  scene.style.setProperty("--app-height", height + "px");
+  window.scrollTo(0, 0);
+}
+if (window.visualViewport) window.visualViewport.addEventListener("resize", fitScreen);
+window.addEventListener("resize", fitScreen);
+fitScreen();
+
+if (window.matchMedia("(pointer: coarse)").matches) {
+  $("#hint").textContent = "tap the screen, then type";
+}
+
+// offline support for the hosted version
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js");
+}

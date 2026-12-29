@@ -248,3 +248,19 @@ h1, #levels, #stats, #word, #hint { position: relative; z-index: 1; }
 #word.hard small { width: 90%; font-size: 18px; }
 #result { white-space: pre-line; }
 
+#input { font-size: 16px; }
+
+@media (max-width: 600px) {
+  h1 { padding-top: 10px; font-size: 32px; }
+  #levels, #stats { margin-top: 6px; }
+  #levels button { margin: 0 2px; padding: 5px 14px; }
+  #word { margin-top: 10px; gap: 8px; font-size: 26px; }
+  #word small { font-size: 16px; }
+  #word.hard { font-size: 18px; }
+  #word.hard small { display: none; }
+  #hint { font-size: 14px; }
+  #card { top: 8%; padding: 16px; }
+  .monster { width: min(40vw, calc(var(--app-height, 100vh) * 0.3)); }
+  .sun { width: 50px; height: 50px; }
+}
+
