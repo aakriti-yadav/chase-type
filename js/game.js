@@ -36,10 +36,14 @@ function showStats() {
   stats.textContent = `Time ${Math.floor(seconds())}s · WPM ${started ? wpm() : 0} · Best ${getBest()}s`;
 }
 
+let miss = false;
+
 function showWords() {
   const [now, ...next] = queue;
+  const before = Math.max(typed - 1, 0);
   wordBox.innerHTML =
-    `<b><span>${now.slice(0, typed)}</span>${now.slice(typed)}</b>` +
+    `<b><span>${now.slice(0, before)}<em>${now.slice(before, typed)}</em></span>` +
+    `<u class="${miss ? "bad" : ""}">${now.charAt(typed)}</u>${now.slice(typed + 1)}</b>` +
     next.map((w) => `<small>${w}</small>`).join("");
 }
 
@@ -49,6 +53,7 @@ function reset() {
   gap = 0.5;
   started = caught = false;
   input.value = "";
+  miss = false;
   card.hidden = true;
   scene.classList.remove("caught", "danger", "still");
   wordBox.classList.toggle("hard", level !== "easy");
@@ -60,26 +65,32 @@ function reset() {
 
 function press(letter) {
   if (caught || (letter === " " && level === "easy")) return;
+
   if (!started) {
     started = true;
     startTime = Date.now();
   }
-  if (letter === queue[0][typed]) {
+
+  miss = letter !== queue[0][typed];
+
+  if (!miss) {
     typed++;
     right++;
     gap = Math.min(1, gap + levels[level].gain);
+
     if (typed === queue[0].length) {
       queue.shift();
       queue.push(randomItem());
       typed = 0;
     }
-    showWords();
   } else {
     wrong++;
     wordBox.classList.remove("shake");
-    void wordBox.offsetWidth; // restarts the animation
+    void wordBox.offsetWidth; // restarts animation
     wordBox.classList.add("shake");
   }
+
+  showWords();
 }
 
 function moveMonster() {
