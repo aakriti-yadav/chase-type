@@ -110,10 +110,11 @@ function getCaught() {
   const accuracy = Math.round((right / (right + wrong)) * 100);
   const record = time > getBest();
   if (record) saveBest(time);
-  $("#result").textContent =
-    `You lasted ${time} seconds\n${wpm()} WPM · ${accuracy}% accuracy` +
-    (record ? "\nNew best! ⭐" : "");
-  setTimeout(() => (card.hidden = false), 900);
+    $("#r-time").textContent = time + "s";
+  $("#r-wpm").textContent = wpm();
+  $("#r-acc").textContent = accuracy + "%";
+  $("#r-best").textContent = record ? "New best! ⭐" : "";
+  setTimeout(() => (card.hidden = false), 1200);
 }
 
 input.addEventListener("input", () => {
@@ -154,6 +155,10 @@ fitScreen();
 if (window.matchMedia("(pointer: coarse)").matches) {
   $("#hint").textContent = "tap the screen, then type";
 }
+
+const dinoCopy = $(".dino g[transform]").cloneNode(true);
+dinoCopy.querySelectorAll(".foot").forEach((foot) => foot.removeAttribute("class"));
+$("#hugDino").appendChild(dinoCopy);
 
 // offline support for the hosted version
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

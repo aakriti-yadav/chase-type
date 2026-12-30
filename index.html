@@ -21,9 +21,65 @@
         <p id="hint">start typing</p>
         <input id="input" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
         <div id="card" hidden>
-            <h2>Caught! 💜</h2>
+            <svg class="hug-pic" viewBox="0 0 600 500" aria-label="monster hugging the dino">
+            <defs><radialGradient id="hugBg" cx=".5" cy=".6" r=".75"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffc4da"/></radialGradient><clipPath id="hugClip"><rect width="600" height="500" rx="36"/></clipPath></defs>
+            <g clip-path="url(#hugClip)">
+            <rect width="600" height="500" fill="url(#hugBg)"/>
+
+            <path d="M175 130 Q135 75 160 25 Q225 45 255 105Z M405 95 Q435 40 505 30 Q525 85 485 150Z" fill="#ffe0a3"/>
+
+            <path d="M75 520 Q55 70 320 70 Q575 70 550 520Z" fill="#ef6461"/>
+
+            <g transform="rotate(-7 345 170)">
+
+            <ellipse cx="345" cy="170" rx="125" ry="90" fill="#c93f4b"/>
+
+            <g fill="none" stroke="#3a1420" stroke-width="9" stroke-linecap="round">
+            <path d="M275 160 Q300 133 325 160"/>
+            <path d="M372 160 Q397 133 422 160"/>
+            <path d="M315 192 Q348 228 383 192"/></g>
+
+            <path d="M330 205 l8 13 8-9Z" fill="#fff"/>
+
+            <g fill="#ff9aa8" opacity=".75">
+            <ellipse cx="267" cy="190" rx="21" ry="12"/>
+            <ellipse cx="432" cy="190" rx="21" ry="12"/></g></g>
+
+            <g transform="translate(62 108) scale(1.18)">
+            <g id="hugDino"></g>
+            <path d="M232 172 q9 9 18 0" fill="none" stroke="#8a5a7a" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="232" cy="164" rx="9" ry="5" fill="#ff9ab8" opacity=".7"/></g>
+
+            <path d="M125 300 Q85 470 265 455" fill="none" stroke="#b83843" stroke-width="70" stroke-linecap="round"/>
+            <path d="M125 300 Q85 470 265 455" fill="none" stroke="#e25a59" stroke-width="60" stroke-linecap="round"/>
+            <g transform="translate(278 450) rotate(-12)" fill="#c93f4b">
+            <ellipse rx="40" ry="32"/>
+            <circle cx="34" cy="-18" r="13"/>
+            <circle cx="42" cy="3" r="13"/>
+            <circle cx="33" cy="23" r="13"/></g>
+
+            <path d="M505 290 Q525 440 410 425" fill="none" stroke="#b83843" stroke-width="70" stroke-linecap="round"/>
+            <path d="M505 290 Q525 440 410 425" fill="none" stroke="#e25a59" stroke-width="60" stroke-linecap="round"/>
+            <g transform="translate(398 420) rotate(188)" fill="#c93f4b">
+            <ellipse rx="40" ry="32"/>
+            <circle cx="34" cy="-18" r="13"/>
+            <circle cx="42" cy="3" r="13"/>
+            <circle cx="33" cy="23" r="13"/></g>
+
+            <path transform="translate(80 70) scale(1.1)" opacity="1" fill="#ff5c93" d="M0 8 C-14 -12 -40 6 0 36 C40 6 14 -12 0 8Z"/>
+            <path transform="translate(525 190) scale(0.8)" opacity="0.85" fill="#ff5c93" d="M0 8 C-14 -12 -40 6 0 36 C40 6 14 -12 0 8Z"/>
+            <path transform="translate(115 170) scale(0.55)" opacity="0.7" fill="#ff5c93" d="M0 8 C-14 -12 -40 6 0 36 C40 6 14 -12 0 8Z"/>
+            <path transform="translate(300 15) scale(0.6)" opacity="0.8" fill="#ff5c93" d="M0 8 C-14 -12 -40 6 0 36 C40 6 14 -12 0 8Z"/>
+            </g>
+            </svg>
+            <h2>Caught with love!</h2>
             <p>He just wanted a cuddle.</p>
-            <p id="result"></p>
+            <div class="scores">
+                <div><b id="r-time"></b><small>lasted</small></div>
+                <div><b id="r-wpm"></b><small>WPM</small></div>
+                <div><b id="r-acc"></b><small>accuracy</small></div>
+            </div>
+            <p id="r-best"></p>
             <button id="again">play again</button>
         </div>
 
