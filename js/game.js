@@ -33,7 +33,10 @@ function saveBest(value) {
 }
 
 function showStats() {
-  stats.textContent = `Time ${Math.floor(seconds())}s · WPM ${started ? wpm() : 0} · Best ${getBest()}s`;
+  stats.innerHTML =
+    `<div><b>${Math.floor(seconds())}s</b>time</div>` +
+    `<div><b>${started ? wpm() : 0}</b>WPM</div>` +
+    `<div><b>${getBest()}s</b>best</div>`;
 }
 
 let miss = false;

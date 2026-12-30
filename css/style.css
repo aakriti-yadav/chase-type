@@ -255,5 +255,13 @@ h1 { padding-top: 24px; font-size: 48px; color: white; text-shadow: 0 4px 0 #e04
   .sun { width: 50px; height: 50px; }
 }
 
+#stats { display: flex; justify-content: center; gap: 10px; }
+#stats div { min-width: 82px; padding: 4px 12px; border-radius: 16px; background: #ffffffcc; font-size: 13px; }
+#stats b { display: block; font-size: 22px; line-height: 1.2; }
+@media (max-width: 600px) {
+  #stats div { min-width: 70px; padding: 2px 8px; font-size: 11px; }
+  #stats b { font-size: 17px; }
+}
+
 .still .monster *, .still .dino * { animation-play-state: paused !important; }
 .caught .monster * { animation: none !important; }
