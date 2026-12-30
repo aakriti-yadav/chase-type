@@ -2,28 +2,28 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 @font-face {
-    font-family: "Fredoka";
-    src: url("../fonts/fredoka.ttf");
-    font-weight: 300 700;
+  font-family: "Fredoka";
+  src: url("../fonts/fredoka.ttf");
+  font-weight: 300 700;
 }
 
 #scene {
-    position: relative;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    background: linear-gradient(#8ec5ff, #ffd6e8 70%, #ffe9c7);
-    text-align: center;
-    font-family: "Fredoka", system-ui, sans-serif;
-    color: #3b2a5a;
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(#8ec5ff, #ffd6e8 70%, #ffe9c7);
+  text-align: center;
+  font-family: "Fredoka", system-ui, sans-serif;
+  color: #3b2a5a;
 }
 
 #scene::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: box-shadow 0.4s;
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: box-shadow 0.4s;
 }
 #scene.danger::after { box-shadow: inset 0 0 90px 10px #ff5c9a; }
 
@@ -33,30 +33,30 @@ h1 { padding-top: 24px; font-size: 48px; color: white; text-shadow: 0 4px 0 #e04
 #levels, #stats { margin-top: 12px; }
 
 #levels button, #again {
-    border-radius: 30px;
-    font: 600 16px "Fredoka", system-ui, sans-serif;
-    cursor: pointer;
+  border-radius: 30px;
+  font: 600 16px "Fredoka", system-ui, sans-serif;
+  cursor: pointer;
 }
 #levels button {
-    margin: 0 5px;
-    padding: 8px 20px;
-    border: 3px solid white;
-    background: #ffffff88;
-    color: #3b2a5a;
+  margin: 0 5px;
+  padding: 8px 20px;
+  border: 3px solid white;
+  background: #ffffff88;
+  color: #3b2a5a;
 }
 #levels button.active { background: #e0488b; color: white; }
 
 /* ---------- words ---------- */
 #word {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 24px;
-    font-size: 40px;
-    font-weight: 700;
-    letter-spacing: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 3px;
 }
 #word b { padding: 4px 22px; border-radius: 40px; background: white; box-shadow: 0 6px 0 #3b2a5a33; }
 #word span { color: #e0488b; }
@@ -70,73 +70,73 @@ h1 { padding-top: 24px; font-size: 48px; color: white; text-shadow: 0 4px 0 #e04
 
 /* ---------- background ---------- */
 .sun {
-    position: absolute;
-    top: 12%;
-    right: 12%;
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: #fff3b0;
-    box-shadow: 0 0 60px 20px #fff3b0aa;
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #fff3b0;
+  box-shadow: 0 0 60px 20px #fff3b0aa;
 }
 .cloud {
-    position: absolute;
-    left: 100%;
-    width: 120px;
-    height: 36px;
-    border-radius: 40px;
-    background: white;
-    animation: drift 30s linear infinite;
+  position: absolute;
+  left: 100%;
+  width: 120px;
+  height: 36px;
+  border-radius: 40px;
+  background: white;
+  animation: drift 30s linear infinite;
 }
 .cloud::before {
-    content: "";
-    position: absolute;
-    left: 28px;
-    bottom: 12px;
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    background: white;
+  content: "";
+  position: absolute;
+  left: 28px;
+  bottom: 12px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: white;
 }
 .cloud.one { top: 22%; }
 .cloud.two { top: 36%; animation-duration: 45s; animation-delay: -20s; }
 @keyframes drift { to { left: -150px; } }
 
 .hills {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    bottom: 100px;
-    background-repeat: repeat-x;
-    background-size: var(--tile) 100%;
-    animation: scroll linear infinite;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 100px;
+  background-repeat: repeat-x;
+  background-size: var(--tile) 100%;
+  animation: scroll linear infinite;
 }
 .hills.back {
-    --tile: 260px;
-    height: 170px;
-    background-image: radial-gradient(circle at 50% 100%, #b9a3ee 130px, transparent 131px);
-    animation-duration: 14s;
+  --tile: 260px;
+  height: 170px;
+  background-image: radial-gradient(circle at 50% 100%, #b9a3ee 130px, transparent 131px);
+  animation-duration: 14s;
 }
 .hills.front {
-    --tile: 340px;
-    height: 120px;
-    background-image: radial-gradient(circle at 50% 130%, #8fd3b0 150px, transparent 151px);
-    animation-duration: 7s;
+  --tile: 340px;
+  height: 120px;
+  background-image: radial-gradient(circle at 50% 130%, #8fd3b0 150px, transparent 151px);
+  animation-duration: 7s;
 }
 .ground {
-    --tile: 80px;
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100px;
-    border-top: 14px solid #6cbf84;
-    background-color: #d9a77c;
-    background-image: linear-gradient(90deg, #c48f66 40px, transparent 40px);
-    background-size: var(--tile) 10px;
-    background-position-y: 30px;
-    background-repeat: repeat-x;
-    animation: scroll 0.5s linear infinite;
+  --tile: 80px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100px;
+  border-top: 14px solid #6cbf84;
+  background-color: #d9a77c;
+  background-image: linear-gradient(90deg, #c48f66 40px, transparent 40px);
+  background-size: var(--tile) 10px;
+  background-position-y: 30px;
+  background-repeat: repeat-x;
+  animation: scroll 0.5s linear infinite;
 }
 @keyframes scroll { to { background-position-x: calc(-1 * var(--tile)); } }
 
@@ -148,11 +148,11 @@ h1 { padding-top: 24px; font-size: 48px; color: white; text-shadow: 0 4px 0 #e04
 .eye { fill: #494444; }
 .shine { fill: #d9d9d9; }
 .shadow {
-    fill: #3b2a5a;
-    opacity: 0.2;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: shrink 0.4s ease-in-out infinite alternate;
+  fill: #3b2a5a;
+  opacity: 0.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shrink 0.4s ease-in-out infinite alternate;
 }
 .hop { animation: hop 0.4s ease-in-out infinite alternate; }
 .foot { animation: step 0.2s ease-in-out infinite alternate; }
@@ -163,12 +163,12 @@ h1 { padding-top: 24px; font-size: 48px; color: white; text-shadow: 0 4px 0 #e04
 
 /* ---------- chaser monster ---------- */
 .monster {
-    position: absolute;
-    left: 3%;
-    bottom: 74px;
-    width: clamp(150px, 38vw, 320px);
-    overflow: visible;
-    transition: left 0.3s linear;
+  position: absolute;
+  left: 3%;
+  bottom: 74px;
+  width: clamp(150px, 38vw, 320px);
+  overflow: visible;
+  transition: left 0.3s linear;
 }
 .white { fill: white; }
 .eyeball { fill: #ffe066; }
@@ -199,34 +199,33 @@ h1 { padding-top: 24px; font-size: 48px; color: white; text-shadow: 0 4px 0 #e04
 .caught .monster { z-index: 2; transition: left 0.7s cubic-bezier(0.3, 1.6, 0.6, 1); }
 .caught .dino { z-index: 3; }
 .caught .hills, .caught .ground, .caught .dino * { animation-play-state: paused; }
-.caught .monster .stomp { animation: cuddle 1.2s ease-in-out infinite alternate; transform-origin: 145px 280px; }
-@keyframes cuddle { from { transform: rotate(-2deg); } to { transform: rotate(5deg); } }
+
 
 .heart {
-    position: absolute;
-    z-index: 3;
-    bottom: 180px;
-    font-size: 32px;
-    color: #ff4f8b;
-    animation: float 1.8s ease-out forwards;
+  position: absolute;
+  z-index: 3;
+  bottom: 180px;
+  font-size: 32px;
+  color: #ff4f8b;
+  animation: float 1.8s ease-out forwards;
 }
 @keyframes float { to { transform: translateY(-220px) scale(1.6); opacity: 0; } }
 
 /* ---------- result card ---------- */
 #card {
-    position: absolute;
-    z-index: 4;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: min(340px, 92%);
-    max-height: calc(100% - 16px);
-    overflow-y: auto;
-    padding: 16px;
-    border-radius: 28px;
-    background: white;
-    box-shadow: 0 12px 30px #3b2a5a44;
-    animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.6, 1);
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(340px, 92%);
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 12px 30px #3b2a5a44;
+  animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.6, 1);
 }
 #card p { margin-top: 8px; }
 .hug-pic { display: block; width: 100%; max-height: calc(var(--app-height, 100vh) * 0.3); margin-bottom: 10px; }
@@ -240,14 +239,17 @@ h1 { padding-top: 24px; font-size: 48px; color: white; text-shadow: 0 4px 0 #e04
 
 /* ---------- phones ---------- */
 @media (max-width: 600px) {
-    h1 { padding-top: 10px; font-size: 32px; }
-    #levels, #stats { margin-top: 6px; }
-    #levels button { margin: 0 2px; padding: 5px 14px; }
-    #word { margin-top: 10px; gap: 8px; font-size: 26px; }
-    #word small { font-size: 16px; }
-    #word.hard { font-size: 18px; }
-    #word.hard small { display: none; }
-    #hint { font-size: 14px; }
-    .monster { width: min(36vw, calc(var(--app-height, 100vh) * 0.26)); }
-    .sun { width: 50px; height: 50px; }
+  h1 { padding-top: 10px; font-size: 32px; }
+  #levels, #stats { margin-top: 6px; }
+  #levels button { margin: 0 2px; padding: 5px 14px; }
+  #word { margin-top: 10px; gap: 8px; font-size: 26px; }
+  #word small { font-size: 16px; }
+  #word.hard { font-size: 18px; }
+  #word.hard small { display: none; }
+  #hint { font-size: 14px; }
+  .monster { width: min(36vw, calc(var(--app-height, 100vh) * 0.26)); }
+  .sun { width: 50px; height: 50px; }
 }
+
+.still .monster *, .still .dino * { animation-play-state: paused !important; }
+.caught .monster * { animation: none !important; }

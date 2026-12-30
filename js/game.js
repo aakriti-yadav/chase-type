@@ -50,7 +50,7 @@ function reset() {
   started = caught = false;
   input.value = "";
   card.hidden = true;
-  scene.classList.remove("caught", "danger");
+  scene.classList.remove("caught", "danger", "still");
   wordBox.classList.toggle("hard", level !== "easy");
   document.querySelectorAll("#levels button").forEach((b) =>
     b.classList.toggle("active", b.dataset.level === level));
@@ -114,7 +114,10 @@ function getCaught() {
   $("#r-wpm").textContent = wpm();
   $("#r-acc").textContent = accuracy + "%";
   $("#r-best").textContent = record ? "New best! ⭐" : "";
-  setTimeout(() => (card.hidden = false), 1200);
+  setTimeout(() => {
+    card.hidden = false;
+    scene.classList.add("still");
+  }, 1200);
 }
 
 input.addEventListener("input", () => {
