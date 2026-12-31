@@ -58,6 +58,7 @@ function reset() {
   input.value = "";
   miss = false;
   card.hidden = true;
+  $("#hint").hidden = false;
   scene.classList.remove("caught", "danger", "still");
   wordBox.classList.toggle("hard", level !== "easy");
   document.querySelectorAll("#levels button").forEach((b) =>
@@ -71,6 +72,7 @@ function press(letter) {
 
   if (!started) {
     started = true;
+    $("#hint").hidden = true;
     startTime = Date.now();
   }
 
