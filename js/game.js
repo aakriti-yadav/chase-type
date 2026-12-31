@@ -87,6 +87,7 @@ function press(letter) {
       typed = 0;
     }
   } else {
+    sounds.boop();
     wrong++;
     wordBox.classList.remove("shake");
     void wordBox.offsetWidth; // restarts animation
@@ -120,6 +121,7 @@ function getCaught() {
   scene.classList.remove("danger");
   scene.classList.add("caught");
   hearts();
+  sounds.hug();
   const time = Math.round(seconds());
   const accuracy = Math.round((right / (right + wrong)) * 100);
   const record = time > getBest();
@@ -146,10 +148,17 @@ document.querySelectorAll("#levels button").forEach((b) =>
 document.addEventListener("click", () => input.focus());
 document.addEventListener("keydown", () => input.focus());
 
+let lastBeat = 0;
+
 setInterval(() => {
   if (started && !caught) {
     gap = Math.max(0, gap - levels[level].drain - seconds() * 0.00005);
-    scene.classList.toggle("danger", gap < 0.2);
+    const danger = gap < 0.2;
+    scene.classList.toggle("danger", danger);
+    if (danger && Date.now() - lastBeat > 700) {
+      sounds.danger();
+      lastBeat = Date.now();
+    }
     showStats();
     if (gap === 0) getCaught();
   }
